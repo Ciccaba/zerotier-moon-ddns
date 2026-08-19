@@ -1,3 +1,5 @@
+
+
 # 目的
 - 在没有固定公网IP，但支持ddns的家用网络环境中，部署Moon节点服务，并使用此服务作为中继。
 - 在公网IP发生变动后，无论是服务端还是客户端，都会在尽量短的时间内进行自动调整，保持Moon中继节点的正常连接。
@@ -43,7 +45,7 @@ check_domain=moon.example.com
 new_ip=$(ping -c 1 $check_domain | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
 
 # 读取文件中的旧 IP 地址
-old_ip=$(/root/shell/old.ip| grep -Eo '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
+old_ip=$(cat /root/shell/old.ip| grep -Eo '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
 
 # 比较新旧 IP 地址是否相同
 if [ "$old_ip" != "$new_ip" ]; then
